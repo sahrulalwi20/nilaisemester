@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- PWA Manifest via Data URI -->
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22EduScore%20-%20Analisis%20%26%20Rekap%20Nilai%22%2C%22short_name%22%3A%22EduScore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8F9FC%22%2C%22theme_color%22%3A%22%234355DB%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2748%27%2520fill%3D%27%25234355DB%27%2F%253E%253Ctext%2520x%3D%2750%2525%27%2520y%3D%2758%2525%27%2520dominant-baseline%3D%27middle%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27bold%27%2520font-size%3D%2796%27%2520fill%3D%27white%27%253EE%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22EduScore%20-%20Analisis%20%26%20Rekap%20Nilai%22%2C%22short_name%22%3A%22EduScore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8F9FC%22%2C%22theme_color%22%3A%22%234355DB%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2748%27%2520fill%3D%27%25234355DB%27%2F%253E%253Ctext%2520x%3D%2750%2525%27%2520y%3D%2758%2525%27%2520dominant-baseline%3D%27middle%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27bold%27%2520font-size%3D%2796%27%2520fill%3D%27white%27%253EE%253C%2Ftext%3D%27%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -267,7 +267,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- MAIN DASHBOARD SHELL (3-COLUMN SAAS LAYOUT)               -->
+    <!-- MAIN DASHBOARD SHELL                                      -->
     <!-- ========================================================= -->
     <div id="app-shell" class="hidden min-h-screen">
       <!-- 1. LEFT FIXED SIDEBAR (DESKTOP) -->
@@ -309,7 +309,6 @@
 
       <!-- MAIN WORKSPACE (FULL WIDTH CENTER) -->
       <div class="main-wrapper min-h-screen">
-        <!-- CENTER WORKSPACE (FLUID) -->
         <main class="w-full p-4 sm:p-6 lg:p-8 max-w-full overflow-x-hidden">
           <!-- Top Bar: Search, KKM & User Profile -->
           <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -344,7 +343,6 @@
           <!-- TAB 1: DASHBOARD (RINGKASAN & ANALISIS)               -->
           <!-- ===================================================== -->
           <div id="view-dashboard" class="tab-section space-y-6">
-            <!-- Hero Greeting Banner -->
             <div class="hero-gradient rounded-2xl p-6 sm:p-7 text-white shadow-soft relative overflow-hidden flex items-center justify-between">
               <div class="relative z-10 max-w-lg">
                 <span id="hero-semester-badge" class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-semibold mb-2">
@@ -381,7 +379,6 @@
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                <!-- Card 1: Harian -->
                 <div onclick="switchTab('harian')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-100 shadow-soft hover:border-blue-200 transition-all flex flex-col items-center text-center">
                   <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-sm">
                     <i data-lucide="book-open" class="w-5 h-5"></i>
@@ -390,7 +387,6 @@
                   <div id="stat-avg-harian" class="text-[11px] text-slate-400 mt-1 font-medium">Rata-rata: 0</div>
                 </div>
 
-                <!-- Card 2: Ulangan Harian -->
                 <div onclick="switchTab('uh')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-100 shadow-soft hover:border-orange-200 transition-all flex flex-col items-center text-center">
                   <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center mb-3 shadow-sm">
                     <i data-lucide="file-check-2" class="w-5 h-5"></i>
@@ -399,7 +395,6 @@
                   <div id="stat-avg-uh" class="text-[11px] text-slate-400 mt-1 font-medium">Rata-rata: 0</div>
                 </div>
 
-                <!-- Card 3: UTS -->
                 <div onclick="switchTab('uts')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-100 shadow-soft hover:border-rose-200 transition-all flex flex-col items-center text-center">
                   <div class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center mb-3 shadow-sm">
                     <i data-lucide="clipboard-list" class="w-5 h-5"></i>
@@ -408,7 +403,6 @@
                   <div id="stat-avg-uts" class="text-[11px] text-slate-400 mt-1 font-medium">Rata-rata: 0</div>
                 </div>
 
-                <!-- Card 4: Semester -->
                 <div onclick="switchTab('semester')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-100 shadow-soft hover:border-teal-200 transition-all flex flex-col items-center text-center">
                   <div class="w-11 h-11 rounded-xl bg-teal-500 text-white flex items-center justify-center mb-3 shadow-sm">
                     <i data-lucide="award" class="w-5 h-5"></i>
@@ -417,7 +411,6 @@
                   <div id="stat-avg-semester" class="text-[11px] text-slate-400 mt-1 font-medium">Rata-rata: 0</div>
                 </div>
 
-                <!-- Card 5: Nilai Akhir -->
                 <div onclick="switchTab('rekap')" class="cursor-pointer col-span-2 sm:col-span-1 bg-white p-4 rounded-2xl border border-slate-100 shadow-soft hover:border-violet-200 transition-all flex flex-col items-center text-center">
                   <div class="w-11 h-11 rounded-xl bg-violet-600 text-white flex items-center justify-center mb-3 shadow-sm">
                     <i data-lucide="trending-up" class="w-5 h-5"></i>
@@ -504,7 +497,6 @@
               </form>
             </div>
 
-            <!-- Daftar TP Tersimpan -->
             <div class="overflow-x-auto">
               <table class="w-full score-table text-left text-xs sm:text-sm">
                 <thead>
@@ -618,7 +610,6 @@
                   <button type="button" onclick="switchTab('tp')" class="admin-only-col px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-bold rounded-xl transition-all">
                     + Atur TP / Bab
                   </button>
-                  <!-- 2 Sub-menu Switcher -->
                   <div class="inline-flex p-1 bg-slate-100 rounded-xl">
                     <button type="button" id="btn-uh-sub-input" onclick="switchUhSubmenu('input')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-orange-600 shadow-sm transition-all">
                       1. Input Nilai
@@ -630,7 +621,6 @@
                 </div>
               </div>
 
-              <!-- Submenu 1 Form: Input Nilai UH -->
               <form id="form-input-uh" onsubmit="handleSaveUh(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-3 border-t border-slate-100">
                 <div class="lg:col-span-3">
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Siswa</label>
@@ -671,7 +661,6 @@
               </form>
             </div>
 
-            <!-- Submenu 1 Table -->
             <div id="uh-subview-input" class="overflow-x-auto">
               <table class="w-full score-table text-left text-xs sm:text-sm">
                 <thead>
@@ -688,7 +677,6 @@
               </table>
             </div>
 
-            <!-- Submenu 2 Table: Rata-Rata Otomatis (Nama, Mapel, Nilai) -->
             <div id="uh-subview-rata" class="hidden overflow-x-auto">
               <div class="mb-2 px-1 text-xs text-slate-500">
                 Dihitung otomatis dari seluruh nilai ulangan harian tiap siswa per mata pelajaran:
@@ -861,7 +849,7 @@
           </div>
 
           <!-- ===================================================== -->
-          <!-- TAB 7: MENU ANALISIS SOAL (ROMAWI I, II, III + COPY)  -->
+          <!-- TAB 7: MENU ANALISIS SOAL (6 JENIS SOAL + SKALA 100)  -->
           <!-- ===================================================== -->
           <div id="view-analisis-soal" class="hidden tab-section space-y-6">
             <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-soft space-y-5">
@@ -871,67 +859,121 @@
                     <i data-lucide="calculator" class="w-5 h-5"></i>
                   </div>
                   <div>
-                    <h2 class="text-lg font-extrabold text-slate-800">Analisis Butir Soal (Romawi I, II, & III)</h2>
-                    <p class="text-xs text-slate-500">Atur jumlah soal dan bobot maksimal tiap romawi, lalu isikan angka perolehan poin siswa pada setiap nomor.</p>
+                    <h2 class="text-lg font-extrabold text-slate-800">Analisis Butir Soal (6 Jenis Bentuk Soal)</h2>
+                    <p class="text-xs text-slate-500">Atur jumlah soal dan bobot maksimal tiap jenis soal. Nilai Akhir otomatis dikonversi ke <strong>Skala 100</strong> ((Skor ÷ Skor Maks) × 100).</p>
                   </div>
                 </div>
                 <div class="px-3.5 py-2 rounded-xl bg-violet-50 text-violet-700 text-xs font-extrabold">
-                  Skor Maksimal Total: <span id="soal-max-points-display">100</span> Poin
+                  Skor Maksimal Total: <span id="soal-max-points-display">100</span> Poin → Skala 100
                 </div>
               </div>
 
-              <!-- Pengaturan Jumlah Soal & Poin Maksimal Per Romawi -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                <!-- Romawi I -->
+              <!-- Pengaturan 6 Jenis Soal -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- 1. Pilihan Ganda -->
                 <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2.5">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-blue-700 uppercase tracking-wide">Romawi I (Pilihan Ganda)</span>
-                    <span id="romawi-1-max-badge" class="text-[11px] font-bold text-blue-600 bg-white px-2 py-0.5 rounded-md border border-blue-100">Maks: 10</span>
+                    <span class="text-xs font-extrabold text-blue-700 uppercase tracking-wide">1. Pilihan Ganda</span>
+                    <span id="jenis-pg-max-badge" class="text-[11px] font-bold text-blue-600 bg-white px-2 py-0.5 rounded-md border border-blue-100">Maks: 10</span>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
-                      <input type="number" id="romawi-1-count" value="10" min="0" max="60" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" />
+                      <input type="number" id="jenis-pg-count" value="10" min="0" max="60" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" />
                     </div>
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin / Soal</label>
-                      <input type="number" id="romawi-1-point" value="1" min="0" max="100" step="0.5" onchange="applyRomawiDefaultPoint(1)" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" />
+                      <input type="number" id="jenis-pg-point" value="1" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('pg')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" />
                     </div>
                   </div>
                 </div>
 
-                <!-- Romawi II -->
+                <!-- 2. Pilihan Ganda Kompleks -->
+                <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-indigo-700 uppercase tracking-wide">2. PG Kompleks</span>
+                    <span id="jenis-pgk-max-badge" class="text-[11px] font-bold text-indigo-600 bg-white px-2 py-0.5 rounded-md border border-indigo-100">Maks: 10</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
+                      <input type="number" id="jenis-pgk-count" value="5" min="0" max="50" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-600" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin Maks / Soal</label>
+                      <input type="number" id="jenis-pgk-point" value="2" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('pgk')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-600" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Benar-Salah -->
+                <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-100 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-teal-700 uppercase tracking-wide">3. Benar-Salah</span>
+                    <span id="jenis-bs-max-badge" class="text-[11px] font-bold text-teal-600 bg-white px-2 py-0.5 rounded-md border border-teal-100">Maks: 10</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
+                      <input type="number" id="jenis-bs-count" value="5" min="0" max="50" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-teal-600" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin Maks / Soal</label>
+                      <input type="number" id="jenis-bs-point" value="2" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('bs')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-teal-600" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Menjodohkan -->
+                <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-rose-700 uppercase tracking-wide">4. Menjodohkan</span>
+                    <span id="jenis-jodoh-max-badge" class="text-[11px] font-bold text-rose-600 bg-white px-2 py-0.5 rounded-md border border-rose-100">Maks: 10</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
+                      <input type="number" id="jenis-jodoh-count" value="5" min="0" max="50" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-rose-600" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin Maks / Soal</label>
+                      <input type="number" id="jenis-jodoh-point" value="2" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('jodoh')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-rose-600" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Isian Singkat -->
                 <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-100 space-y-2.5">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-orange-700 uppercase tracking-wide">Romawi II (Isian Singkat)</span>
-                    <span id="romawi-2-max-badge" class="text-[11px] font-bold text-orange-600 bg-white px-2 py-0.5 rounded-md border border-orange-100">Maks: 30</span>
+                    <span class="text-xs font-extrabold text-orange-700 uppercase tracking-wide">5. Isian Singkat</span>
+                    <span id="jenis-isian-max-badge" class="text-[11px] font-bold text-orange-600 bg-white px-2 py-0.5 rounded-md border border-orange-100">Maks: 30</span>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
-                      <input type="number" id="romawi-2-count" value="10" min="0" max="50" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
+                      <input type="number" id="jenis-isian-count" value="10" min="0" max="50" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
                     </div>
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin Maks / Soal</label>
-                      <input type="number" id="romawi-2-point" value="3" min="0" max="100" step="0.5" onchange="applyRomawiDefaultPoint(2)" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
+                      <input type="number" id="jenis-isian-point" value="3" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('isian')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
                     </div>
                   </div>
                 </div>
 
-                <!-- Romawi III -->
+                <!-- 6. Uraian -->
                 <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-100 space-y-2.5">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-violet-700 uppercase tracking-wide">Romawi III (Uraian)</span>
-                    <span id="romawi-3-max-badge" class="text-[11px] font-bold text-violet-600 bg-white px-2 py-0.5 rounded-md border border-violet-100">Maks: 60</span>
+                    <span class="text-xs font-extrabold text-violet-700 uppercase tracking-wide">6. Uraian</span>
+                    <span id="jenis-uraian-max-badge" class="text-[11px] font-bold text-violet-600 bg-white px-2 py-0.5 rounded-md border border-violet-100">Maks: 30</span>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jumlah Soal</label>
-                      <input type="number" id="romawi-3-count" value="5" min="0" max="30" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-violet-600" />
+                      <input type="number" id="jenis-uraian-count" value="5" min="0" max="30" onchange="rebuildSoalConfig()" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-violet-600" />
                     </div>
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-500 mb-1">Poin Maks / Soal</label>
-                      <input type="number" id="romawi-3-point" value="12" min="0" max="100" step="0.5" onchange="applyRomawiDefaultPoint(3)" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-violet-600" />
+                      <input type="number" id="jenis-uraian-point" value="6" min="0" max="100" step="0.5" onchange="applyJenisDefaultPoint('uraian')" class="w-full px-3 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-violet-600" />
                     </div>
                   </div>
                 </div>
@@ -952,7 +994,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 class="text-xs font-extrabold text-brand-700 uppercase tracking-wide">Pemetaan TP per Bab & Nomor Soal</h3>
-                    <p class="text-[11px] text-slate-500">Contoh: <strong>Bab 1</strong> — <strong>TP1</strong> — Nomor Soal: <strong>1, 3, 7</strong> (otomatis menghitung nilai siswa per TP & Bab).</p>
+                    <p class="text-[11px] text-slate-500">Contoh: <strong>Bab 1</strong> — <strong>TP1</strong> — Nomor Soal: <strong>1, 3, 7</strong> (otomatis menghitung nilai siswa skala 100 per TP & Bab).</p>
                   </div>
                 </div>
 
@@ -966,11 +1008,14 @@
                     <input type="text" id="soal-tp-kode" placeholder="TP1" value="TP1" class="w-full px-3 py-2 text-xs font-bold uppercase bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-brand-600" />
                   </div>
                   <div class="lg:col-span-3">
-                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Bagian Romawi</label>
-                    <select id="soal-tp-romawi" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-brand-600">
-                      <option value="1">Romawi I (Pilihan Ganda)</option>
-                      <option value="2">Romawi II (Isian Singkat)</option>
-                      <option value="3">Romawi III (Uraian)</option>
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Jenis Soal</label>
+                    <select id="soal-tp-jenis" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-brand-600">
+                      <option value="pg">1. Pilihan Ganda</option>
+                      <option value="pgk">2. PG Kompleks</option>
+                      <option value="bs">3. Benar-Salah</option>
+                      <option value="jodoh">4. Menjodohkan</option>
+                      <option value="isian">5. Isian Singkat</option>
+                      <option value="uraian">6. Uraian</option>
                     </select>
                   </div>
                   <div class="lg:col-span-2">
@@ -985,7 +1030,6 @@
                   </div>
                 </div>
 
-                <!-- Daftar Pemetaan TP Soal Aktif -->
                 <div id="soal-tp-mapping-list" class="flex flex-wrap gap-2 pt-1"></div>
               </div>
 
@@ -1004,12 +1048,12 @@
               </div>
             </div>
 
-            <!-- Lembar Input Angka Skor Siswa & Hasil Nilai + Tombol Copy -->
+            <!-- Lembar Input Angka Skor Siswa & Hasil Nilai Skala 100 + Tombol Copy -->
             <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-800">Lembar Input Skor & Nilai Otomatis</h3>
-                  <p class="text-[11px] text-slate-400">Isikan angka perolehan nilai tiap nomor pada <strong>Romawi I, II, dan III</strong> (mendukung nilai parsial/desimal), total nilai langsung dihitung otomatis.</p>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-800">Lembar Input Skor & Nilai Akhir (Skala 100)</h3>
+                  <p class="text-[11px] text-slate-400">Isikan angka perolehan nilai tiap nomor (mendukung nilai parsial/desimal), <strong>Nilai Akhir otomatis dikonversi ke skala 100</strong>.</p>
                 </div>
                 <button type="button" onclick="copyAllSoalScores()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -1164,14 +1208,12 @@
   appId: "1:288082786505:web:7cbb5d22916462129d3518"
     };
 
-    // Aktifkan mode fullpage overlay otomatis jika dipasang di dalam halaman Blogger (bukan iframe preview)
     try {
       if (window.self === window.top && document.querySelector('.post-body, .widget, #Blog1')) {
         document.body.classList.add('blogger-fullpage');
       }
     } catch (e) {}
 
-    // Register Service Worker via Blob untuk PWA 1 File (aman di sandbox)
     try {
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         const swCode = `
@@ -1204,20 +1246,21 @@
       db = fbStoreMod.getFirestore(app);
     }
 
+    const JENIS_SOAL_KEYS = ['pg', 'pgk', 'bs', 'jodoh', 'isian', 'uraian'];
+
     // =========================================================
     // APPLICATION STATE (IN-MEMORY)
     // =========================================================
     const state = {
       currentUser: null,
       activeTab: 'dashboard',
-      uhSubmenu: 'input', // 'input' | 'rata'
+      uhSubmenu: 'input',
       selectedRowId: null,
       searchQuery: '',
       settings: {
         tahun_ajaran: '2026/2027 - Ganjil',
         kkm: 75
       },
-      // Data Dummy HANYA saat IS_PREVIEW === true (maks 2 item per koleksi krusial)
       siswaList: IS_PREVIEW ? [
         { id: 's1', noAbsen: 1, nis: '2026001', password: '1234', nama: 'Alya Putri Ramadhani', kelas: 'XI IPA 1' },
         { id: 's2', noAbsen: 2, nis: '2026002', password: '1234', nama: 'Raka Pratama Wijaya', kelas: 'XI IPA 1' }
@@ -1242,34 +1285,43 @@
         { id: 'm1', siswaId: 's1', noAbsen: 1, nis: '2026001', namaSiswa: 'Alya Putri Ramadhani', kelas: 'XI IPA 1', mapel: 'Matematika', nilai: 92, updatedAt: Date.now() },
         { id: 'm2', siswaId: 's2', noAbsen: 2, nis: '2026002', namaSiswa: 'Raka Pratama Wijaya', kelas: 'XI IPA 1', mapel: 'Matematika', nilai: 72, updatedAt: Date.now() - 1000 }
       ] : [],
-      // State Analisis Soal Romawi I, II, III (pengisian angka per nomor)
+      // State Analisis Soal: 6 Jenis Bentuk Soal (PG, PG Kompleks, Benar-Salah, Menjodohkan, Isian Singkat, Uraian)
       soalConfig: {
-        romawi: {
-          1: { label: 'Romawi I', count: 10, defaultPoint: 1, maxPoints: Array(10).fill(1) },
-          2: { label: 'Romawi II', count: 10, defaultPoint: 3, maxPoints: Array(10).fill(3) },
-          3: { label: 'Romawi III', count: 5, defaultPoint: 12, maxPoints: Array(5).fill(12) }
+        jenis: {
+          pg: { label: 'Pilihan Ganda', short: 'PG', count: 10, defaultPoint: 1, maxPoints: Array(10).fill(1), badgeClass: 'bg-blue-50 text-blue-700 border-blue-100' },
+          pgk: { label: 'PG Kompleks', short: 'PGK', count: 5, defaultPoint: 2, maxPoints: Array(5).fill(2), badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
+          bs: { label: 'Benar-Salah', short: 'B-S', count: 5, defaultPoint: 2, maxPoints: Array(5).fill(2), badgeClass: 'bg-teal-50 text-teal-700 border-teal-100' },
+          jodoh: { label: 'Menjodohkan', short: 'Jodoh', count: 5, defaultPoint: 2, maxPoints: Array(5).fill(2), badgeClass: 'bg-rose-50 text-rose-700 border-rose-100' },
+          isian: { label: 'Isian Singkat', short: 'Isian', count: 10, defaultPoint: 3, maxPoints: Array(10).fill(3), badgeClass: 'bg-orange-50 text-orange-700 border-orange-100' },
+          uraian: { label: 'Uraian', short: 'Uraian', count: 5, defaultPoint: 6, maxPoints: Array(5).fill(6), badgeClass: 'bg-violet-50 text-violet-700 border-violet-100' }
         },
         tpMappings: IS_PREVIEW ? [
-          { id: 'stm1', bab: 'Bab 1', kodeTp: 'TP1', romawi: 1, numbers: [1, 3, 7] },
-          { id: 'stm2', bab: 'Bab 1', kodeTp: 'TP2', romawi: 2, numbers: [1, 2, 5] }
+          { id: 'stm1', bab: 'Bab 1', kodeTp: 'TP1', jenis: 'pg', numbers: [1, 3, 7] },
+          { id: 'stm2', bab: 'Bab 1', kodeTp: 'TP2', jenis: 'isian', numbers: [1, 2, 5] }
         ] : [],
         students: IS_PREVIEW ? [
           {
             id: 'sa1',
             nama: '1. Alya Putri Ramadhani',
             scores: {
-              1: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-              2: [3, 3, 2, 3, 3, 2.5, 3, 3, 1.5, 3],
-              3: [12, 10, 11, 12, 9]
+              pg: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+              pgk: [2, 2, 1.5, 2, 2],
+              bs: [2, 2, 2, 1, 2],
+              jodoh: [2, 2, 2, 2, 1.5],
+              isian: [3, 3, 2, 3, 3, 2.5, 3, 3, 1.5, 3],
+              uraian: [6, 5, 5.5, 6, 4.5]
             }
           },
           {
             id: 'sa2',
             nama: '2. Raka Pratama Wijaya',
             scores: {
-              1: [1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
-              2: [2, 3, 1.5, 2, 0, 3, 2.5, 1, 2, 3],
-              3: [8, 9, 10, 7.5, 8]
+              pg: [1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+              pgk: [1, 2, 1, 1.5, 1],
+              bs: [2, 1, 2, 1, 1],
+              jodoh: [1, 2, 1.5, 1, 2],
+              isian: [2, 3, 1.5, 2, 0, 3, 2.5, 1, 2, 3],
+              uraian: [4, 4.5, 5, 3.5, 4]
             }
           }
         ] : []
@@ -1865,7 +1917,6 @@
         const nilaiUTS = avg(g.utsVals);
         const nilaiSemester = avg(g.semesterVals);
 
-        // Rumus: NTH = (2*UH + Harian) / 3; Nilai Akhir = (2*Semester + UTS + NTH) / 4
         const nilaiTambahanHarian = ((2 * avgUH) + avgHarian) / 3;
         const nilaiAkhir = ((2 * nilaiSemester) + nilaiUTS + nilaiTambahanHarian) / 4;
         const status = nilaiAkhir >= kkm ? 'Tuntas' : 'Remedial';
@@ -2380,89 +2431,115 @@
         .join('');
     }
 
-    function renderRightPanel() {
-      // Panel kanan telah dihapus agar tampilan utama lebih luas
-    }
+    function renderRightPanel() {}
 
     // =========================================================
-    // ANALISIS BUTIR SOAL (ROMAWI I, II, III + COPY)
+    // ANALISIS BUTIR SOAL (6 JENIS SOAL + SKALA 100 + COPY)
     // =========================================================
+    function formatNumberClean(val) {
+      const rounded = Math.round(Number(val || 0) * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function getGrandMaxPoints() {
+      const cfg = state.soalConfig.jenis;
+      return JENIS_SOAL_KEYS.reduce((sum, key) => {
+        const subMax = (cfg[key].maxPoints || []).reduce((a, b) => a + Number(b || 0), 0);
+        return sum + subMax;
+      }, 0);
+    }
+
     function calcSoalStudentTotals(stu) {
-      let r1 = 0, r2 = 0, r3 = 0;
-      const cfg = state.soalConfig.romawi;
-      for (let i = 0; i < cfg[1].count; i++) r1 += Number(stu.scores[1]?.[i] || 0);
-      for (let i = 0; i < cfg[2].count; i++) r2 += Number(stu.scores[2]?.[i] || 0);
-      for (let i = 0; i < cfg[3].count; i++) r3 += Number(stu.scores[3]?.[i] || 0);
-      return { r1, r2, r3, total: r1 + r2 + r3 };
+      const cfg = state.soalConfig.jenis;
+      const subtotals = {};
+      let rawTotal = 0;
+
+      JENIS_SOAL_KEYS.forEach((key) => {
+        let sub = 0;
+        for (let i = 0; i < cfg[key].count; i++) {
+          sub += Number(stu.scores[key]?.[i] || 0);
+        }
+        subtotals[key] = sub;
+        rawTotal += sub;
+      });
+
+      const grandMax = getGrandMaxPoints();
+      // Konversi otomatis ke Skala 100 agar nilai maksimal selalu 100 walaupun total bobot soal 50, 40, 80, dll.
+      const finalScore100 = grandMax > 0 ? (rawTotal / grandMax) * 100 : 0;
+
+      return { subtotals, rawTotal, grandMax, finalScore100 };
     }
 
     function normalizeStudentScoreArrays() {
-      const cfg = state.soalConfig.romawi;
+      const cfg = state.soalConfig.jenis;
       state.soalConfig.students.forEach((stu) => {
-        [1, 2, 3].forEach((r) => {
-          if (!Array.isArray(stu.scores[r])) stu.scores[r] = [];
-          const targetLen = cfg[r].count;
-          while (stu.scores[r].length < targetLen) stu.scores[r].push(0);
-          if (stu.scores[r].length > targetLen) stu.scores[r] = stu.scores[r].slice(0, targetLen);
+        if (!stu.scores || typeof stu.scores !== 'object') stu.scores = {};
+        JENIS_SOAL_KEYS.forEach((key) => {
+          if (!Array.isArray(stu.scores[key])) stu.scores[key] = [];
+          const targetLen = cfg[key].count;
+          while (stu.scores[key].length < targetLen) stu.scores[key].push(0);
+          if (stu.scores[key].length > targetLen) stu.scores[key] = stu.scores[key].slice(0, targetLen);
         });
       });
     }
 
     window.rebuildSoalConfig = () => {
-      [1, 2, 3].forEach((r) => {
-        const countInp = document.getElementById(`romawi-${r}-count`);
-        const ptInp = document.getElementById(`romawi-${r}-point`);
+      JENIS_SOAL_KEYS.forEach((key) => {
+        const countInp = document.getElementById(`jenis-${key}-count`);
+        const ptInp = document.getElementById(`jenis-${key}-point`);
         const count = Math.max(0, Math.min(60, Number(countInp?.value || 0)));
         const defPt = Math.max(0, Number(ptInp?.value || 0));
-        const oldPts = state.soalConfig.romawi[r].maxPoints || [];
+        const oldPts = state.soalConfig.jenis[key].maxPoints || [];
         const newPts = Array.from({ length: count }, (_, idx) => (oldPts[idx] !== undefined ? oldPts[idx] : defPt));
-        state.soalConfig.romawi[r].count = count;
-        state.soalConfig.romawi[r].defaultPoint = defPt;
-        state.soalConfig.romawi[r].maxPoints = newPts;
+        state.soalConfig.jenis[key].count = count;
+        state.soalConfig.jenis[key].defaultPoint = defPt;
+        state.soalConfig.jenis[key].maxPoints = newPts;
       });
       normalizeStudentScoreArrays();
       renderAnalisisSoalView();
     };
 
-    window.applyRomawiDefaultPoint = (r) => {
-      const ptInp = document.getElementById(`romawi-${r}-point`);
+    window.applyJenisDefaultPoint = (key) => {
+      const ptInp = document.getElementById(`jenis-${key}-point`);
       const defPt = Math.max(0, Number(ptInp?.value || 0));
-      const count = state.soalConfig.romawi[r].count;
-      state.soalConfig.romawi[r].defaultPoint = defPt;
-      state.soalConfig.romawi[r].maxPoints = Array(count).fill(defPt);
+      const count = state.soalConfig.jenis[key].count;
+      state.soalConfig.jenis[key].defaultPoint = defPt;
+      state.soalConfig.jenis[key].maxPoints = Array(count).fill(defPt);
       renderAnalisisSoalView();
     };
 
-    window.updateSingleMaxPoint = (r, idx, val) => {
-      state.soalConfig.romawi[r].maxPoints[idx] = Math.max(0, Number(val || 0));
-      renderAnalisisSoalHeaderBadges();
+    window.updateSingleMaxPoint = (key, idx, val) => {
+      state.soalConfig.jenis[key].maxPoints[idx] = Math.max(0, Number(val || 0));
+      renderAnalisisSoalView();
     };
 
-    window.updateStudentSoalScore = (stuId, r, idx, val) => {
+    window.updateStudentSoalScore = (stuId, key, idx, val) => {
       const stu = state.soalConfig.students.find((s) => s.id === stuId);
       if (!stu) return;
-      const maxAllowed = state.soalConfig.romawi[r].maxPoints[idx] ?? 100;
+      const maxAllowed = state.soalConfig.jenis[key].maxPoints[idx] ?? 100;
       let numVal = Number(val || 0);
       if (numVal < 0) numVal = 0;
       if (numVal > maxAllowed) {
         numVal = maxAllowed;
-        const inp = document.getElementById(`score-inp-${stuId}-${r}-${idx}`);
+        const inp = document.getElementById(`score-inp-${stuId}-${key}-${idx}`);
         if (inp) inp.value = numVal;
       }
-      stu.scores[r][idx] = numVal;
+      stu.scores[key][idx] = numVal;
 
       const totals = calcSoalStudentTotals(stu);
-      const subEl = document.getElementById(`stu-sub-${stuId}-${r}`);
+      const subEl = document.getElementById(`stu-sub-${stuId}-${key}`);
       const totEl = document.getElementById(`stu-total-${stuId}`);
-      if (subEl) subEl.textContent = Number.isInteger(totals[`r${r}`]) ? totals[`r${r}`] : totals[`r${r}`].toFixed(1);
-      if (totEl) totEl.textContent = Number.isInteger(totals.total) ? totals.total : totals.total.toFixed(1);
+      const rawEl = document.getElementById(`stu-raw-${stuId}`);
 
-      // Update nilai TP per Bab secara langsung
+      if (subEl) subEl.textContent = formatNumberClean(totals.subtotals[key]);
+      if (totEl) totEl.textContent = formatNumberClean(totals.finalScore100);
+      if (rawEl) rawEl.textContent = `Skor: ${formatNumberClean(totals.rawTotal)} / ${formatNumberClean(totals.grandMax)}`;
+
       (state.soalConfig.tpMappings || []).forEach((m) => {
         const tpRes = calcSoalStudentTpScore(stu, m);
         const tpValEl = document.getElementById(`stu-tp-val-${stuId}-${m.id}`);
         if (tpValEl) {
-          tpValEl.textContent = Number.isInteger(tpRes.score) ? tpRes.score : tpRes.score.toFixed(1);
+          tpValEl.textContent = formatNumberClean(tpRes.score);
         }
       });
     };
@@ -2492,7 +2569,7 @@
     window.addSoalTpMapping = () => {
       const bab = (document.getElementById('soal-tp-bab')?.value || '').trim();
       const kodeTp = (document.getElementById('soal-tp-kode')?.value || '').trim().toUpperCase();
-      const romawi = Number(document.getElementById('soal-tp-romawi')?.value || 1);
+      const jenis = document.getElementById('soal-tp-jenis')?.value || 'pg';
       const rawNums = document.getElementById('soal-tp-numbers')?.value || '';
       const numbers = parseNomorSoalList(rawNums);
 
@@ -2509,7 +2586,7 @@
         id: 'stm-' + Date.now(),
         bab,
         kodeTp,
-        romawi,
+        jenis,
         numbers
       });
 
@@ -2524,15 +2601,16 @@
     };
 
     function calcSoalStudentTpScore(stu, mapping) {
-      const r = Number(mapping.romawi || 1);
-      const cfgRomawi = state.soalConfig.romawi[r];
+      const key = mapping.jenis || 'pg';
+      const cfgJenis = state.soalConfig.jenis[key];
+      if (!cfgJenis) return { earned: 0, maxPts: 0, score: 0 };
       let earned = 0;
       let maxPts = 0;
       (mapping.numbers || []).forEach((noSoal) => {
         const idx = noSoal - 1;
-        if (idx >= 0 && idx < cfgRomawi.count) {
-          earned += Number(stu.scores[r]?.[idx] || 0);
-          maxPts += Number(cfgRomawi.maxPoints?.[idx] || 0);
+        if (idx >= 0 && idx < cfgJenis.count) {
+          earned += Number(stu.scores[key]?.[idx] || 0);
+          maxPts += Number(cfgJenis.maxPoints?.[idx] || 0);
         }
       });
       const score = maxPts > 0 ? (earned / maxPts) * 100 : 0;
@@ -2544,9 +2622,18 @@
       const mapping = (state.soalConfig.tpMappings || []).find((m) => m.id === mapId);
       if (!stu || !mapping) return;
       const res = calcSoalStudentTpScore(stu, mapping);
-      const valStr = Number.isInteger(res.score) ? String(res.score) : res.score.toFixed(1);
+      const valStr = formatNumberClean(res.score);
       copyTextToClipboard(valStr, `Nilai ${mapping.bab} ${mapping.kodeTp} - ${stu.nama} (${valStr}) disalin!`);
     };
+
+    function createEmptyScoresObj() {
+      const cfg = state.soalConfig.jenis;
+      const obj = {};
+      JENIS_SOAL_KEYS.forEach((key) => {
+        obj[key] = Array(cfg[key].count).fill(0);
+      });
+      return obj;
+    }
 
     window.addSoalStudentRow = () => {
       const inp = document.getElementById('soal-new-student-name');
@@ -2555,15 +2642,10 @@
         showToast('Ketik nama siswa terlebih dahulu.', 'warning');
         return;
       }
-      const cfg = state.soalConfig.romawi;
       state.soalConfig.students.push({
         id: 'sa-' + Date.now(),
         nama,
-        scores: {
-          1: Array(cfg[1].count).fill(0),
-          2: Array(cfg[2].count).fill(0),
-          3: Array(cfg[3].count).fill(0)
-        }
+        scores: createEmptyScoresObj()
       });
       inp.value = '';
       renderAnalisisSoalView();
@@ -2575,7 +2657,6 @@
         showToast('Belum ada data siswa terdaftar.', 'warning');
         return;
       }
-      const cfg = state.soalConfig.romawi;
       let added = 0;
       sorted.forEach((s) => {
         const abs = resolveNoAbsen(s);
@@ -2585,11 +2666,7 @@
           state.soalConfig.students.push({
             id: 'sa-' + s.id + '-' + Math.random().toString(36).slice(2, 6),
             nama: label,
-            scores: {
-              1: Array(cfg[1].count).fill(0),
-              2: Array(cfg[2].count).fill(0),
-              3: Array(cfg[3].count).fill(0)
-            }
+            scores: createEmptyScoresObj()
           });
           added++;
         }
@@ -2625,7 +2702,7 @@
       const stu = state.soalConfig.students.find((s) => s.id === stuId);
       if (!stu) return;
       const totals = calcSoalStudentTotals(stu);
-      const valStr = Number.isInteger(totals.total) ? String(totals.total) : totals.total.toFixed(1);
+      const valStr = formatNumberClean(totals.finalScore100);
       copyTextToClipboard(valStr, `Nilai ${stu.nama} (${valStr}) disalin!`);
     };
 
@@ -2636,30 +2713,30 @@
       }
       const lines = state.soalConfig.students.map((stu) => {
         const totals = calcSoalStudentTotals(stu);
-        const valStr = Number.isInteger(totals.total) ? String(totals.total) : totals.total.toFixed(1);
+        const valStr = formatNumberClean(totals.finalScore100);
         return `${stu.nama}\t${valStr}`;
       });
-      copyTextToClipboard(lines.join('\n'), 'Seluruh daftar nilai berhasil disalin!');
+      copyTextToClipboard(lines.join('\n'), 'Seluruh daftar nilai (Skala 100) berhasil disalin!');
     };
 
     function renderAnalisisSoalHeaderBadges() {
-      const cfg = state.soalConfig.romawi;
+      const cfg = state.soalConfig.jenis;
       let grandMax = 0;
-      [1, 2, 3].forEach((r) => {
-        const sumMax = (cfg[r].maxPoints || []).reduce((a, b) => a + Number(b || 0), 0);
+      JENIS_SOAL_KEYS.forEach((key) => {
+        const sumMax = (cfg[key].maxPoints || []).reduce((a, b) => a + Number(b || 0), 0);
         grandMax += sumMax;
-        const badge = document.getElementById(`romawi-${r}-max-badge`);
-        if (badge) badge.textContent = `Maks: ${sumMax}`;
+        const badge = document.getElementById(`jenis-${key}-max-badge`);
+        if (badge) badge.textContent = `Maks: ${formatNumberClean(sumMax)}`;
       });
       const totalDisp = document.getElementById('soal-max-points-display');
-      if (totalDisp) totalDisp.textContent = grandMax;
+      if (totalDisp) totalDisp.textContent = formatNumberClean(grandMax);
     }
 
     function renderSoalTpMappingsList() {
       const container = document.getElementById('soal-tp-mapping-list');
       if (!container) return;
       const mappings = state.soalConfig.tpMappings || [];
-      const romawiNames = { 1: 'Romawi I', 2: 'Romawi II', 3: 'Romawi III' };
+      const cfg = state.soalConfig.jenis;
 
       if (mappings.length === 0) {
         container.innerHTML = `<span class="text-[11px] text-slate-400 italic">Belum ada pemetaan TP ke nomor soal. Tambahkan di atas jika ingin nilai otomatis per TP.</span>`;
@@ -2667,17 +2744,18 @@
       }
 
       container.innerHTML = mappings
-        .map(
-          (m) => `
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs shadow-sm">
-            <span class="font-extrabold text-brand-700">${m.bab} • ${m.kodeTp}</span>
-            <span class="text-[11px] text-slate-500">(${romawiNames[m.romawi] || 'Romawi I'} No: <strong>${m.numbers.join(', ')}</strong>)</span>
-            <button type="button" onclick="removeSoalTpMapping('${m.id}')" class="text-slate-400 hover:text-rose-600 ml-1" title="Hapus Pemetaan">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        `
-        )
+        .map((m) => {
+          const jLabel = cfg[m.jenis]?.label || 'Pilihan Ganda';
+          return `
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs shadow-sm">
+              <span class="font-extrabold text-brand-700">${m.bab} • ${m.kodeTp}</span>
+              <span class="text-[11px] text-slate-500">(${jLabel} No: <strong>${m.numbers.join(', ')}</strong>)</span>
+              <button type="button" onclick="removeSoalTpMapping('${m.id}')" class="text-slate-400 hover:text-rose-600 ml-1" title="Hapus Pemetaan">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        })
         .join('');
     }
 
@@ -2686,30 +2764,28 @@
       renderAnalisisSoalHeaderBadges();
       renderSoalTpMappingsList();
 
-      const cfg = state.soalConfig.romawi;
+      const cfg = state.soalConfig.jenis;
       const gridEl = document.getElementById('soal-points-grid');
       if (gridEl) {
-        gridEl.innerHTML = [1, 2, 3]
-          .map((r) => {
-            if (cfg[r].count === 0) return '';
-            const items = cfg[r].maxPoints
-              .map(
-                (pt, idx) => `
-                <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-                  <div class="text-[10px] font-semibold text-slate-400 mb-1">No. ${idx + 1}</div>
-                  <input type="number" min="0" max="100" step="0.5" value="${pt}" onchange="updateSingleMaxPoint(${r}, ${idx}, this.value)" class="w-full text-center text-xs font-bold text-slate-800 focus:outline-none" />
-                </div>
-              `
-              )
-              .join('');
-            return `
-              <div>
-                <div class="text-[11px] font-extrabold text-slate-700 mb-1.5">${cfg[r].label}</div>
-                <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">${items}</div>
+        gridEl.innerHTML = JENIS_SOAL_KEYS.map((key) => {
+          if (cfg[key].count === 0) return '';
+          const items = cfg[key].maxPoints
+            .map(
+              (pt, idx) => `
+              <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
+                <div class="text-[10px] font-semibold text-slate-400 mb-1">No. ${idx + 1}</div>
+                <input type="number" min="0" max="100" step="0.5" value="${pt}" onchange="updateSingleMaxPoint('${key}', ${idx}, this.value)" class="w-full text-center text-xs font-bold text-slate-800 focus:outline-none" />
               </div>
-            `;
-          })
-          .join('');
+            `
+            )
+            .join('');
+          return `
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-700 mb-1.5">${cfg[key].label}</div>
+              <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">${items}</div>
+            </div>
+          `;
+        }).join('');
       }
 
       const listEl = document.getElementById('soal-students-list');
@@ -2720,43 +2796,36 @@
         return;
       }
 
-      const badgeColors = {
-        1: 'bg-blue-50 text-blue-700 border-blue-100',
-        2: 'bg-orange-50 text-orange-700 border-orange-100',
-        3: 'bg-violet-50 text-violet-700 border-violet-100'
-      };
-
       listEl.innerHTML = state.soalConfig.students
         .map((stu) => {
           const totals = calcSoalStudentTotals(stu);
-          const totalDisplay = Number.isInteger(totals.total) ? totals.total : totals.total.toFixed(1);
+          const finalDisplay = formatNumberClean(totals.finalScore100);
+          const rawDisplay = `Skor: ${formatNumberClean(totals.rawTotal)} / ${formatNumberClean(totals.grandMax)}`;
 
-          const romawiBlocks = [1, 2, 3]
-            .map((r) => {
-              if (cfg[r].count === 0) return '';
-              const subVal = Number.isInteger(totals[`r${r}`]) ? totals[`r${r}`] : totals[`r${r}`].toFixed(1);
-              const inputsHtml = Array.from({ length: cfg[r].count }, (_, idx) => {
-                const maxPt = cfg[r].maxPoints[idx] ?? 0;
-                const curVal = stu.scores[r][idx] ?? 0;
-                return `
-                  <div class="flex flex-col items-center p-1.5 rounded-xl bg-white border border-slate-200/90">
-                    <span class="text-[9px] font-bold text-slate-400 mb-0.5">#${idx + 1} <span class="text-slate-300">(/${maxPt})</span></span>
-                    <input id="score-inp-${stu.id}-${r}-${idx}" type="number" min="0" max="${maxPt}" step="0.5" value="${curVal}" oninput="updateStudentSoalScore('${stu.id}', ${r}, ${idx}, this.value)" class="w-12 text-center text-xs font-extrabold text-slate-800 bg-slate-50 rounded-lg py-1 focus:outline-none focus:bg-indigo-50 focus:text-brand-700" />
-                  </div>
-                `;
-              }).join('');
-
+          const jenisBlocks = JENIS_SOAL_KEYS.map((key) => {
+            if (cfg[key].count === 0) return '';
+            const subVal = formatNumberClean(totals.subtotals[key]);
+            const inputsHtml = Array.from({ length: cfg[key].count }, (_, idx) => {
+              const maxPt = cfg[key].maxPoints[idx] ?? 0;
+              const curVal = stu.scores[key][idx] ?? 0;
               return `
-                <div class="p-3 rounded-xl border ${badgeColors[r]}">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[11px] font-extrabold uppercase">${cfg[r].label}</span>
-                    <span class="text-[11px] font-bold">Subtotal: <strong id="stu-sub-${stu.id}-${r}">${subVal}</strong></span>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5">${inputsHtml}</div>
+                <div class="flex flex-col items-center p-1.5 rounded-xl bg-white border border-slate-200/90">
+                  <span class="text-[9px] font-bold text-slate-400 mb-0.5">#${idx + 1} <span class="text-slate-300">(/${maxPt})</span></span>
+                  <input id="score-inp-${stu.id}-${key}-${idx}" type="number" min="0" max="${maxPt}" step="0.5" value="${curVal}" oninput="updateStudentSoalScore('${stu.id}', '${key}', ${idx}, this.value)" class="w-12 text-center text-xs font-extrabold text-slate-800 bg-slate-50 rounded-lg py-1 focus:outline-none focus:bg-indigo-50 focus:text-brand-700" />
                 </div>
               `;
-            })
-            .join('');
+            }).join('');
+
+            return `
+              <div class="p-3 rounded-xl border ${cfg[key].badgeClass}">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-extrabold uppercase">${cfg[key].label}</span>
+                  <span class="text-[11px] font-bold">Subtotal: <strong id="stu-sub-${stu.id}-${key}">${subVal}</strong></span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${inputsHtml}</div>
+              </div>
+            `;
+          }).join('');
 
           const mappings = state.soalConfig.tpMappings || [];
           const tpBreakdownHtml = mappings.length
@@ -2766,7 +2835,7 @@
                 ${mappings
                   .map((m) => {
                     const tpRes = calcSoalStudentTpScore(stu, m);
-                    const tpValDisp = Number.isInteger(tpRes.score) ? tpRes.score : tpRes.score.toFixed(1);
+                    const tpValDisp = formatNumberClean(tpRes.score);
                     return `
                       <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-indigo-100 shadow-sm">
                         <span class="text-[11px] font-semibold text-slate-600">${m.bab} <strong class="text-brand-700">${m.kodeTp}</strong>:</span>
@@ -2793,12 +2862,15 @@
                   <span class="text-sm font-extrabold text-slate-800">${stu.nama}</span>
                 </div>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-3">
                   <div class="text-right">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase">Total Nilai</div>
-                    <div id="stu-total-${stu.id}" class="text-xl font-extrabold text-violet-700 leading-none">${totalDisplay}</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">Nilai Akhir (Skala 100)</div>
+                    <div class="flex items-baseline justify-end gap-2">
+                      <span id="stu-raw-${stu.id}" class="text-[11px] font-semibold text-slate-400">${rawDisplay}</span>
+                      <span id="stu-total-${stu.id}" class="text-xl font-extrabold text-violet-700 leading-none">${finalDisplay}</span>
+                    </div>
                   </div>
-                  <button type="button" onclick="copySingleSoalScore('${stu.id}')" class="px-3 py-2 bg-white hover:bg-violet-600 text-slate-700 hover:text-white border border-slate-200 hover:border-violet-600 text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition-all" title="Copy Nilai">
+                  <button type="button" onclick="copySingleSoalScore('${stu.id}')" class="px-3 py-2 bg-white hover:bg-violet-600 text-slate-700 hover:text-white border border-slate-200 hover:border-violet-600 text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition-all" title="Copy Nilai Akhir">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                     <span>Copy</span>
                   </button>
@@ -2808,8 +2880,8 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
-                ${romawiBlocks}
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${jenisBlocks}
               </div>
 
               ${tpBreakdownHtml}
