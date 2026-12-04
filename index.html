@@ -602,7 +602,7 @@
                   </div>
                   <div>
                     <h2 class="text-lg font-extrabold text-slate-800">Ulangan Harian (UH)</h2>
-                    <p class="text-xs text-slate-500">Pilih Mata Pelajaran, Bab, dan TP (TP1, TP2, dst.) atau lihat rata-rata otomatis per siswa.</p>
+                    <p class="text-xs text-slate-500">Input nilai UH per Bab & TP atau isikan Nilai Akhir UH secara manual per mata pelajaran.</p>
                   </div>
                 </div>
 
@@ -615,7 +615,7 @@
                       1. Input Nilai
                     </button>
                     <button type="button" id="btn-uh-sub-rata" onclick="switchUhSubmenu('rata')" class="px-4 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all">
-                      2. Rata-Rata UH
+                      2. Nilai Akhir UH
                     </button>
                   </div>
                 </div>
@@ -659,6 +659,33 @@
                   </button>
                 </div>
               </form>
+
+              <form id="form-input-uh-akhir" onsubmit="handleSaveUhAkhir(event)" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Siswa</label>
+                  <select id="uh-akhir-siswa-select" required class="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500"></select>
+                </div>
+                <div class="relative">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mata Pelajaran</label>
+                  <div class="relative">
+                    <input type="text" id="uh-akhir-mapel" required autocomplete="off" onfocus="openMapelDropdown('uh-akhir', true)" oninput="openMapelDropdown('uh-akhir', false)" placeholder="Pilih atau ketik mapel..." class="w-full pl-3 pr-8 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
+                    <button type="button" onclick="toggleMapelDropdown('uh-akhir')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-orange-500">
+                      <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                  <div id="uh-akhir-mapel-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-50 py-1"></div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nilai Akhir UH (Manual)</label>
+                  <input type="number" id="uh-akhir-nilai" min="0" max="100" step="0.1" required placeholder="88" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500" />
+                </div>
+                <div class="flex items-end">
+                  <button type="submit" class="w-full py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-soft transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Simpan Nilai Akhir UH</span>
+                  </button>
+                </div>
+              </form>
             </div>
 
             <div id="uh-subview-input" class="overflow-x-auto">
@@ -679,15 +706,15 @@
 
             <div id="uh-subview-rata" class="hidden overflow-x-auto">
               <div class="mb-2 px-1 text-xs text-slate-500">
-                Dihitung otomatis dari seluruh nilai ulangan harian tiap siswa per mata pelajaran:
+                Daftar <strong>Nilai Akhir UH</strong> yang diisikan manual (digunakan langsung sebagai nilai UH pada perhitungan Rekap Nilai Akhir):
               </div>
               <table class="w-full score-table text-left text-xs sm:text-sm">
                 <thead>
                   <tr class="text-[11px] font-semibold text-slate-400">
                     <th class="px-4 py-2">Nama Siswa</th>
                     <th class="px-4 py-2">Mata Pelajaran</th>
-                    <th class="px-4 py-2 text-center">Jumlah UH</th>
-                    <th class="px-4 py-2 text-center">Nilai Rata-Rata</th>
+                    <th class="px-4 py-2 text-center">Nilai Akhir UH</th>
+                    <th class="px-4 py-2 text-right admin-only-col">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="uh-rata-tbody"></tbody>
@@ -994,7 +1021,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 class="text-xs font-extrabold text-brand-700 uppercase tracking-wide">Pemetaan TP per Bab & Nomor Soal</h3>
-                    <p class="text-[11px] text-slate-500">Contoh: <strong>Bab 1</strong> — <strong>TP1</strong> — Nomor Soal: <strong>1, 3, 7</strong> (otomatis menghitung nilai siswa skala 100 per TP & Bab).</p>
+                    <p class="text-[11px] text-slate-500">Contoh: <strong>Bab 3</strong> — <strong>TP4</strong> — Nomor Soal: <strong>1, 3, 7</strong>. Jika kode TP sama di beberapa jenis soal, nilainya otomatis digabung menjadi satu rata-rata TP.</p>
                   </div>
                 </div>
 
@@ -1053,7 +1080,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-slate-800">Lembar Input Skor & Nilai Akhir (Skala 100)</h3>
-                  <p class="text-[11px] text-slate-400">Isikan angka perolehan nilai tiap nomor (mendukung nilai parsial/desimal), <strong>Nilai Akhir otomatis dikonversi ke skala 100</strong>.</p>
+                  <p class="text-[11px] text-slate-400">Isikan angka perolehan nilai tiap nomor (mendukung nilai parsial/desimal), <strong>Nilai Akhir & Rata-rata per TP otomatis dikonversi ke skala 100</strong>.</p>
                 </div>
                 <button type="button" onclick="copyAllSoalScores()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -1196,16 +1223,16 @@
   <!-- ========================================================= -->
   <script>
     // KONFIGURASI APLIKASI
-    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+    const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
     const firebaseConfig = {
-  apiKey: "AIzaSyAcREm8FvG1HVSmOMhfHSHG_LterksbveE",
-  authDomain: "nilai-semester-53906.firebaseapp.com",
-  projectId: "nilai-semester-53906",
-  storageBucket: "nilai-semester-53906.firebasestorage.app",
-  messagingSenderId: "288082786505",
-  appId: "1:288082786505:web:7cbb5d22916462129d3518"
+     apiKey: "AIzaSyAcREm8FvG1HVSmOMhfHSHG_LterksbveE",
+    authDomain: "nilai-semester-53906.firebaseapp.com",
+    projectId: "nilai-semester-53906",
+    storageBucket: "nilai-semester-53906.firebasestorage.app",
+    messagingSenderId: "288082786505",
+    appId: "1:288082786505:web:7cbb5d22916462129d3518"
     };
 
     try {
@@ -1276,6 +1303,9 @@
       uhList: IS_PREVIEW ? [
         { id: 'u1', siswaId: 's1', noAbsen: 1, nis: '2026001', namaSiswa: 'Alya Putri Ramadhani', kelas: 'XI IPA 1', mapel: 'Matematika', bab: 'Bab 1', kodeTp: 'TP1', materi: 'Bab 1 • TP1', nilai: 90, updatedAt: Date.now() },
         { id: 'u2', siswaId: 's1', noAbsen: 1, nis: '2026001', namaSiswa: 'Alya Putri Ramadhani', kelas: 'XI IPA 1', mapel: 'Matematika', bab: 'Bab 1', kodeTp: 'TP2', materi: 'Bab 1 • TP2', nilai: 86, updatedAt: Date.now() - 1000 }
+      ] : [],
+      uhAkhirList: IS_PREVIEW ? [
+        { id: 'ua1', siswaId: 's1', noAbsen: 1, nis: '2026001', namaSiswa: 'Alya Putri Ramadhani', kelas: 'XI IPA 1', mapel: 'Matematika', nilai: 88, updatedAt: Date.now() }
       ] : [],
       utsList: IS_PREVIEW ? [
         { id: 't1', siswaId: 's1', noAbsen: 1, nis: '2026001', namaSiswa: 'Alya Putri Ramadhani', kelas: 'XI IPA 1', mapel: 'Matematika', nilai: 89, updatedAt: Date.now() },
@@ -1428,6 +1458,7 @@
       state.tpList.forEach((t) => { if (t.mapel) mapelSet.add(t.mapel.trim()); });
       state.harianList.forEach((x) => { if (x.mapel) mapelSet.add(x.mapel.trim()); });
       state.uhList.forEach((x) => { if (x.mapel) mapelSet.add(x.mapel.trim()); });
+      state.uhAkhirList.forEach((x) => { if (x.mapel) mapelSet.add(x.mapel.trim()); });
       state.utsList.forEach((x) => { if (x.mapel) mapelSet.add(x.mapel.trim()); });
       state.semesterList.forEach((x) => { if (x.mapel) mapelSet.add(x.mapel.trim()); });
       return Array.from(mapelSet);
@@ -1439,7 +1470,7 @@
     }
 
     function closeAllMapelDropdowns() {
-      ['tp', 'harian', 'uh', 'uts', 'semester'].forEach((p) => {
+      ['tp', 'harian', 'uh', 'uh-akhir', 'uts', 'semester'].forEach((p) => {
         const dd = document.getElementById(`${p}-mapel-dropdown`);
         if (dd) dd.classList.add('hidden');
       });
@@ -1528,7 +1559,7 @@
             .join('')
         : `<option value="">-- Belum ada data siswa --</option>`;
 
-      ['harian-siswa-select', 'uh-siswa-select', 'uts-siswa-select', 'semester-siswa-select'].forEach((id) => {
+      ['harian-siswa-select', 'uh-siswa-select', 'uh-akhir-siswa-select', 'uts-siswa-select', 'semester-siswa-select'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           const prev = el.value;
@@ -1721,6 +1752,7 @@
       bindCol('tujuan_pembelajaran', 'tpList');
       bindCol('nilai_harian', 'harianList');
       bindCol('nilai_uh', 'uhList');
+      bindCol('nilai_uh_akhir', 'uhAkhirList');
       bindCol('nilai_uts', 'utsList');
       bindCol('nilai_semester', 'semesterList');
     }
@@ -1741,7 +1773,7 @@
       document.querySelectorAll('.admin-only-col').forEach((el) => {
         el.classList.toggle('hidden', !isAdmin);
       });
-      ['form-input-harian', 'form-input-uh', 'form-input-uts', 'form-input-semester', 'btn-hero-tp', 'btn-right-settings'].forEach((id) => {
+      ['form-input-harian', 'form-input-uh', 'form-input-uh-akhir', 'form-input-uts', 'form-input-semester', 'btn-hero-tp', 'btn-right-settings'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', !isAdmin);
       });
@@ -1823,19 +1855,26 @@
 
     window.switchUhSubmenu = (sub) => {
       state.uhSubmenu = sub;
+      const isAdmin = state.currentUser?.role === 'admin';
       const btnInput = document.getElementById('btn-uh-sub-input');
       const btnRata = document.getElementById('btn-uh-sub-rata');
+      const formInput = document.getElementById('form-input-uh');
+      const formAkhir = document.getElementById('form-input-uh-akhir');
       const viewInput = document.getElementById('uh-subview-input');
       const viewRata = document.getElementById('uh-subview-rata');
 
       if (sub === 'input') {
         btnInput.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-white text-orange-600 shadow-sm transition-all';
         btnRata.className = 'px-4 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all';
+        if (isAdmin && formInput) formInput.classList.remove('hidden');
+        if (formAkhir) formAkhir.classList.add('hidden');
         viewInput.classList.remove('hidden');
         viewRata.classList.add('hidden');
       } else {
         btnRata.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-white text-orange-600 shadow-sm transition-all';
         btnInput.className = 'px-4 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all';
+        if (formInput) formInput.classList.add('hidden');
+        if (isAdmin && formAkhir) formAkhir.classList.remove('hidden');
         viewRata.classList.remove('hidden');
         viewInput.classList.add('hidden');
       }
@@ -1897,6 +1936,7 @@
             mapel: mapelKey,
             harianVals: [],
             uhVals: [],
+            uhAkhirVals: [],
             utsVals: [],
             semesterVals: []
           });
@@ -1906,6 +1946,7 @@
 
       filterByUserScope(state.harianList).forEach((r) => ensureGroup(r).harianVals.push(Number(r.nilai || 0)));
       filterByUserScope(state.uhList).forEach((r) => ensureGroup(r).uhVals.push(Number(r.nilai || 0)));
+      filterByUserScope(state.uhAkhirList).forEach((r) => ensureGroup(r).uhAkhirVals.push(Number(r.nilai || 0)));
       filterByUserScope(state.utsList).forEach((r) => ensureGroup(r).utsVals.push(Number(r.nilai || 0)));
       filterByUserScope(state.semesterList).forEach((r) => ensureGroup(r).semesterVals.push(Number(r.nilai || 0)));
 
@@ -1913,7 +1954,7 @@
 
       const results = Array.from(groupMap.values()).map((g) => {
         const avgHarian = avg(g.harianVals);
-        const avgUH = avg(g.uhVals);
+        const avgUH = g.uhAkhirVals.length ? avg(g.uhAkhirVals) : avg(g.uhVals);
         const nilaiUTS = avg(g.utsVals);
         const nilaiSemester = avg(g.semesterVals);
 
@@ -2022,6 +2063,35 @@
         showToast('Nilai Ulangan Harian tersimpan ke database!');
       } catch (err) {
         showToast('Gagal menyimpan UH: ' + err.message, 'error');
+      }
+    };
+
+    window.handleSaveUhAkhir = async (e) => {
+      e.preventDefault();
+      const siswaId = document.getElementById('uh-akhir-siswa-select').value;
+      const mapel = getResolvedMapelValue('uh-akhir');
+      const nilai = document.getElementById('uh-akhir-nilai').value;
+
+      const payload = buildScorePayload(siswaId, mapel, nilai);
+      if (!payload) {
+        showToast('Pilih data siswa terlebih dahulu.', 'warning');
+        return;
+      }
+
+      if (IS_PREVIEW) {
+        state.uhAkhirList.unshift({ id: 'ua-' + Date.now(), ...payload });
+        document.getElementById('uh-akhir-nilai').value = '';
+        renderAll();
+        showToast('Nilai Akhir UH berhasil disimpan.');
+        return;
+      }
+
+      try {
+        await fbStoreMod.addDoc(fbStoreMod.collection(db, 'nilai_uh_akhir'), payload);
+        document.getElementById('uh-akhir-nilai').value = '';
+        showToast('Nilai Akhir UH tersimpan ke database!');
+      } catch (err) {
+        showToast('Gagal menyimpan Nilai Akhir UH: ' + err.message, 'error');
       }
     };
 
@@ -2218,6 +2288,7 @@
 
     function renderUhView() {
       const list = filterByUserScope(state.uhList);
+      const akhirList = filterByUserScope(state.uhAkhirList);
       const isAdmin = state.currentUser?.role === 'admin';
       const inputTbody = document.getElementById('uh-input-tbody');
       const rataTbody = document.getElementById('uh-rata-tbody');
@@ -2225,57 +2296,47 @@
 
       if (list.length === 0) {
         inputTbody.innerHTML = `<tr><td colspan="6" class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada data Ulangan Harian.</td></tr>`;
-        rataTbody.innerHTML = `<tr><td colspan="4" class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada data untuk dihitung rata-ratanya.</td></tr>`;
-        return;
+      } else {
+        inputTbody.innerHTML = list
+          .map(
+            (item) => `
+            <tr class="score-row shadow-soft">
+              <td class="px-4 py-3.5 font-bold text-slate-800">${formatAbsenBadge(resolveNoAbsen(item))}${item.namaSiswa}</td>
+              <td class="px-4 py-3.5 text-slate-600 font-medium">${item.mapel}</td>
+              <td class="px-4 py-3.5 text-slate-500">${item.bab || '-'}</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-extrabold">${item.kodeTp || item.materi || '-'}</span></td>
+              <td class="px-4 py-3.5 text-center font-extrabold text-orange-600">${Number(item.nilai).toFixed(1)}</td>
+              <td class="px-4 py-3.5 text-right ${isAdmin ? '' : 'hidden'}">
+                <button onclick="deleteScoreItem('nilai_uh', 'uhList', '${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-all" title="Hapus">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
       }
 
-      inputTbody.innerHTML = list
-        .map(
-          (item) => `
-          <tr class="score-row shadow-soft">
-            <td class="px-4 py-3.5 font-bold text-slate-800">${formatAbsenBadge(resolveNoAbsen(item))}${item.namaSiswa}</td>
-            <td class="px-4 py-3.5 text-slate-600 font-medium">${item.mapel}</td>
-            <td class="px-4 py-3.5 text-slate-500">${item.bab || '-'}</td>
-            <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-extrabold">${item.kodeTp || item.materi || '-'}</span></td>
-            <td class="px-4 py-3.5 text-center font-extrabold text-orange-600">${Number(item.nilai).toFixed(1)}</td>
-            <td class="px-4 py-3.5 text-right ${isAdmin ? '' : 'hidden'}">
-              <button onclick="deleteScoreItem('nilai_uh', 'uhList', '${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-all" title="Hapus">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </td>
-          </tr>
-        `
-        )
-        .join('');
-
-      const avgMap = new Map();
-      list.forEach((item) => {
-        const key = `${item.nis || item.siswaId || item.namaSiswa}__${item.mapel.toLowerCase()}`;
-        if (!avgMap.has(key)) {
-          avgMap.set(key, {
-            noAbsen: resolveNoAbsen(item),
-            namaSiswa: item.namaSiswa,
-            mapel: item.mapel,
-            scores: []
-          });
-        }
-        avgMap.get(key).scores.push(Number(item.nilai || 0));
-      });
-
-      const avgRows = sortByAbsen(Array.from(avgMap.values()));
-      rataTbody.innerHTML = avgRows
-        .map((r) => {
-          const avgVal = r.scores.reduce((a, b) => a + b, 0) / r.scores.length;
-          return `
+      if (akhirList.length === 0) {
+        rataTbody.innerHTML = `<tr><td colspan="4" class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada data Nilai Akhir UH yang diinput manual.</td></tr>`;
+      } else {
+        rataTbody.innerHTML = akhirList
+          .map(
+            (item) => `
             <tr class="score-row shadow-soft">
-              <td class="px-4 py-3.5 font-bold text-slate-800">${formatAbsenBadge(r.noAbsen)}${r.namaSiswa}</td>
-              <td class="px-4 py-3.5 text-slate-600 font-medium">${r.mapel}</td>
-              <td class="px-4 py-3.5 text-center text-slate-500 font-semibold">${r.scores.length}× UH</td>
-              <td class="px-4 py-3.5 text-center font-extrabold text-orange-600">${avgVal.toFixed(1)}</td>
+              <td class="px-4 py-3.5 font-bold text-slate-800">${formatAbsenBadge(resolveNoAbsen(item))}${item.namaSiswa}</td>
+              <td class="px-4 py-3.5 text-slate-600 font-medium">${item.mapel}</td>
+              <td class="px-4 py-3.5 text-center font-extrabold text-orange-600">${Number(item.nilai).toFixed(1)}</td>
+              <td class="px-4 py-3.5 text-right ${isAdmin ? '' : 'hidden'}">
+                <button onclick="deleteScoreItem('nilai_uh_akhir', 'uhAkhirList', '${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-all" title="Hapus">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </td>
             </tr>
-          `;
-        })
-        .join('');
+          `
+          )
+          .join('');
+      }
     }
 
     function renderUtsView() {
@@ -2380,7 +2441,7 @@
         arr.length ? (arr.reduce((s, x) => s + Number(x.nilai || 0), 0) / arr.length).toFixed(1) : '0';
 
       const harian = filterByUserScope(state.harianList);
-      const uh = filterByUserScope(state.uhList);
+      const uh = filterByUserScope(state.uhAkhirList.length ? state.uhAkhirList : state.uhList);
       const uts = filterByUserScope(state.utsList);
       const sem = filterByUserScope(state.semesterList);
       const rekapRows = computeFullRekap();
@@ -2464,7 +2525,6 @@
       });
 
       const grandMax = getGrandMaxPoints();
-      // Konversi otomatis ke Skala 100 agar nilai maksimal selalu 100 walaupun total bobot soal 50, 40, 80, dll.
       const finalScore100 = grandMax > 0 ? (rawTotal / grandMax) * 100 : 0;
 
       return { subtotals, rawTotal, grandMax, finalScore100 };
@@ -2513,6 +2573,49 @@
       renderAnalisisSoalView();
     };
 
+    // Mengelompokkan pemetaan TP berdasarkan Bab + Kode TP yang sama agar tampil ringkas (rata-rata gabungan)
+    function getGroupedSoalTpList() {
+      const mappings = state.soalConfig.tpMappings || [];
+      const groupedMap = new Map();
+      mappings.forEach((m) => {
+        const babStr = (m.bab || '').trim();
+        const kodeStr = (m.kodeTp || '').trim().toUpperCase();
+        const key = `${babStr.toLowerCase()}__${kodeStr.toLowerCase()}`;
+        const domKey = key.replace(/[^a-z0-9_]/g, '_');
+        if (!groupedMap.has(key)) {
+          groupedMap.set(key, {
+            key,
+            domKey,
+            bab: babStr,
+            kodeTp: kodeStr,
+            items: []
+          });
+        }
+        groupedMap.get(key).items.push(m);
+      });
+      return Array.from(groupedMap.values());
+    }
+
+    function calcGroupedTpScore(stu, group) {
+      const cfg = state.soalConfig.jenis;
+      let totalEarned = 0;
+      let totalMaxPts = 0;
+      group.items.forEach((m) => {
+        const key = m.jenis || 'pg';
+        const cfgJenis = cfg[key];
+        if (!cfgJenis) return;
+        (m.numbers || []).forEach((noSoal) => {
+          const idx = noSoal - 1;
+          if (idx >= 0 && idx < cfgJenis.count) {
+            totalEarned += Number(stu.scores[key]?.[idx] || 0);
+            totalMaxPts += Number(cfgJenis.maxPoints?.[idx] || 0);
+          }
+        });
+      });
+      const score = totalMaxPts > 0 ? (totalEarned / totalMaxPts) * 100 : 0;
+      return { earned: totalEarned, maxPts: totalMaxPts, score };
+    }
+
     window.updateStudentSoalScore = (stuId, key, idx, val) => {
       const stu = state.soalConfig.students.find((s) => s.id === stuId);
       if (!stu) return;
@@ -2535,9 +2638,9 @@
       if (totEl) totEl.textContent = formatNumberClean(totals.finalScore100);
       if (rawEl) rawEl.textContent = `Skor: ${formatNumberClean(totals.rawTotal)} / ${formatNumberClean(totals.grandMax)}`;
 
-      (state.soalConfig.tpMappings || []).forEach((m) => {
-        const tpRes = calcSoalStudentTpScore(stu, m);
-        const tpValEl = document.getElementById(`stu-tp-val-${stuId}-${m.id}`);
+      getGroupedSoalTpList().forEach((grp) => {
+        const tpRes = calcGroupedTpScore(stu, grp);
+        const tpValEl = document.getElementById(`stu-tp-grp-${stuId}-${grp.domKey}`);
         if (tpValEl) {
           tpValEl.textContent = formatNumberClean(tpRes.score);
         }
@@ -2600,30 +2703,13 @@
       renderAnalisisSoalView();
     };
 
-    function calcSoalStudentTpScore(stu, mapping) {
-      const key = mapping.jenis || 'pg';
-      const cfgJenis = state.soalConfig.jenis[key];
-      if (!cfgJenis) return { earned: 0, maxPts: 0, score: 0 };
-      let earned = 0;
-      let maxPts = 0;
-      (mapping.numbers || []).forEach((noSoal) => {
-        const idx = noSoal - 1;
-        if (idx >= 0 && idx < cfgJenis.count) {
-          earned += Number(stu.scores[key]?.[idx] || 0);
-          maxPts += Number(cfgJenis.maxPoints?.[idx] || 0);
-        }
-      });
-      const score = maxPts > 0 ? (earned / maxPts) * 100 : 0;
-      return { earned, maxPts, score };
-    }
-
-    window.copySingleStudentTpScore = (stuId, mapId) => {
+    window.copyGroupedStudentTpScore = (stuId, domKey) => {
       const stu = state.soalConfig.students.find((s) => s.id === stuId);
-      const mapping = (state.soalConfig.tpMappings || []).find((m) => m.id === mapId);
-      if (!stu || !mapping) return;
-      const res = calcSoalStudentTpScore(stu, mapping);
+      const grp = getGroupedSoalTpList().find((g) => g.domKey === domKey);
+      if (!stu || !grp) return;
+      const res = calcGroupedTpScore(stu, grp);
       const valStr = formatNumberClean(res.score);
-      copyTextToClipboard(valStr, `Nilai ${mapping.bab} ${mapping.kodeTp} - ${stu.nama} (${valStr}) disalin!`);
+      copyTextToClipboard(valStr, `Nilai ${grp.bab} ${grp.kodeTp} - ${stu.nama} (${valStr}) disalin!`);
     };
 
     function createEmptyScoresObj() {
@@ -2796,6 +2882,8 @@
         return;
       }
 
+      const groupedTps = getGroupedSoalTpList();
+
       listEl.innerHTML = state.soalConfig.students
         .map((stu) => {
           const totals = calcSoalStudentTotals(stu);
@@ -2827,20 +2915,19 @@
             `;
           }).join('');
 
-          const mappings = state.soalConfig.tpMappings || [];
-          const tpBreakdownHtml = mappings.length
+          const tpBreakdownHtml = groupedTps.length
             ? `
               <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold text-slate-500 mr-1">Nilai per TP (Skala 100):</span>
-                ${mappings
-                  .map((m) => {
-                    const tpRes = calcSoalStudentTpScore(stu, m);
+                <span class="text-[11px] font-bold text-slate-500 mr-1">Rata-rata per TP (Skala 100):</span>
+                ${groupedTps
+                  .map((grp) => {
+                    const tpRes = calcGroupedTpScore(stu, grp);
                     const tpValDisp = formatNumberClean(tpRes.score);
                     return `
-                      <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-indigo-100 shadow-sm">
-                        <span class="text-[11px] font-semibold text-slate-600">${m.bab} <strong class="text-brand-700">${m.kodeTp}</strong>:</span>
-                        <span id="stu-tp-val-${stu.id}-${m.id}" class="text-xs font-extrabold text-brand-700">${tpValDisp}</span>
-                        <button type="button" onclick="copySingleStudentTpScore('${stu.id}', '${m.id}')" class="px-1.5 py-0.5 rounded-md bg-indigo-50 hover:bg-brand-600 text-brand-700 hover:text-white text-[10px] font-bold flex items-center gap-1 transition-all" title="Copy Nilai ${m.bab} ${m.kodeTp}">
+                      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-indigo-100 shadow-sm">
+                        <span class="text-[11px] font-semibold text-slate-600">${grp.bab} <strong class="text-brand-700">${grp.kodeTp}</strong>:</span>
+                        <span id="stu-tp-grp-${stu.id}-${grp.domKey}" class="text-xs font-extrabold text-brand-700">${tpValDisp}</span>
+                        <button type="button" onclick="copyGroupedStudentTpScore('${stu.id}', '${grp.domKey}')" class="px-1.5 py-0.5 rounded-md bg-indigo-50 hover:bg-brand-600 text-brand-700 hover:text-white text-[10px] font-bold flex items-center gap-1 transition-all" title="Copy Nilai ${grp.bab} ${grp.kodeTp}">
                           <i data-lucide="copy" class="w-3 h-3"></i>
                           <span>Copy</span>
                         </button>
